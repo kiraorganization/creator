@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KIRA Creator — استوديو صناعة المحتوى</title>
+<meta name="description" content="حوّل أي فكرة إلى سيناريو ومشاهد وتعليق صوتي وترجمة وتصدير جاهز للنشر." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c4dff'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3EK%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">K</div>
+      <div class="brand-text">
+        <strong>KIRA Creator</strong>
+        <span>استوديو صناعة المحتوى</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="studio">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+        فكرة جديدة
+      </button>
+      <button class="nav-item" data-view="projects">
+        <svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg>
+        مشاريعي
+        <span class="badge" id="projectsCount">0</span>
+      </button>
+      <button class="nav-item" data-view="guide">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+        دليل الاستخدام
+      </button>
+    </nav>
+
+    <div class="side-card">
+      <div class="side-card-title">صوت المتصفح</div>
+      <div class="voice-status" id="voiceStatus">جارٍ فحص الأصوات…</div>
+      <select id="voiceSelect" class="select small" aria-label="اختيار الصوت"></select>
+      <label class="slider-label">السرعة <span id="rateVal">1.0×</span></label>
+      <input type="range" id="rateRange" min="0.6" max="1.6" step="0.05" value="1" />
+      <label class="slider-label">النغمة <span id="pitchVal">1.0</span></label>
+      <input type="range" id="pitchRange" min="0.6" max="1.4" step="0.05" value="1" />
+    </div>
+
+    <div class="side-foot">v1.0 · كل الحسابات محلية على جهازك</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="pageTitle">فكرة جديدة</h1>
+        <p id="pageSub">اكتب فكرتك، وKIRA Creator يبني لك سيناريو ومشاهد وتعليق صوتي وملفات تصدير.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn ghost" id="btnSave" title="حفظ المشروع في هذا الجهاز">
+          <svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8"/></svg>
+          حفظ
+        </button>
+        <button class="btn primary" id="btnNew">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          مشروع جديد
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ STUDIO ============ -->
+    <section class="view" id="view-studio">
+      <ol class="stepper" id="stepper">
+        <li class="step active" data-step="1"><i>1</i> الفكرة</li>
+        <li class="step" data-step="2"><i>2</i> السيناريو والمشاهد</li>
+        <li class="step" data-step="3"><i>3</i> التعليق الصوتي</li>
+        <li class="step" data-step="4"><i>4</i> التصدير</li>
+      </ol>
+
+      <div class="panel idea-panel" id="ideaPanel">
+        <div class="panel-head">
+          <h2>الفكرة</h2>
+          <span class="hint">اكتب جملة أو فقرة. كل ما كانت الفكرة أوضح، كان السيناريو أدق.</span>
+        </div>
+        <textarea id="ideaInput" class="textarea" rows="5" placeholder="مثال: ماذا لو رجعت بالزمن إلى عصر الفراعنة؟ سأكتشف كيف بنوا الأهرامات، وأشوف يوم في حياة صانع أحجار، وأرجع بدرس واحد عن الزمن."></textarea>
+        <div class="idea-meta">
+          <label class="field">
+            <span>النوع</span>
+            <select id="typeSelect" class="select">
+              <option value="story">قصة</option>
+              <option value="explainer">شرح</option>
+              <option value="list">قائمة نقاط</option>
+              <option value="motivation">تحفيزي</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>النبرة</span>
+            <select id="toneSelect" class="select">
+              <option value="hype">حماسي</option>
+              <option value="calm">هادئ</option>
+              <option value="teach">تعليمي</option>
+              <option value="fun">خفيف</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>المدة المستهدفة</span>
+            <select id="durSelect" class="select">
+              <option value="30">٣٠ ثانية</option>
+              <option value="60" selected>دقيقة</option>
+              <option value="90">دقيقة ونصف</option>
+              <option value="180">٣ دقائق</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>الجمهور</span>
+            <input id="audienceInput" class="input" placeholder="مثال: شباب مهتم بالمحتوى القصير" />
+          </label>
+        </div>
+        <div class="panel-foot">
+          <button class="btn primary big" id="btnGenerate">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+            توليد السيناريو والمشاهد
+          </button>
+          <button class="btn ghost" id="btnExample">جرّب مثال</button>
+          <span class="hint" id="genHint"></span>
+        </div>
+      </div>
+
+      <div class="studio-grid hidden" id="studioGrid">
+        <div class="col-main">
+          <div class="panel">
+            <div class="panel-head row">
+              <div>
+                <h2>المشاهد <span class="pill" id="sceneCount">0</span></h2>
+                <span class="hint">عدّل أي سطر، اسحب المشهد لأعلى أو لأسفل، وأضف مشاهد جديدة.</span>
+              </div>
+              <div class="row-actions">
+                <button class="btn ghost small" id="btnRegen">إعادة توليد</button>
+                <button class="btn ghost small" id="btnAddScene">+ مشهد</button>
+              </div>
+            </div>
+            <div id="sceneList" class="scene-list"></div>
+          </div>
+        </div>
+
+        <div class="col-side">
+          <div class="panel">
+            <div class="panel-head"><h2>الملخص</h2></div>
+            <div class="stats">
+              <div class="stat"><b id="statScenes">0</b><span>مشهد</span></div>
+              <div class="stat"><b id="statWords">0</b><span>كلمة</span></div>
+              <div class="stat"><b id="statDur">0</b><span>ثانية تقديرية</span></div>
+            </div>
+            <div class="meter"><div class="meter-fill" id="durMeter"></div></div>
+            <p class="hint" id="durHint">—</p>
+            <div class="voice-actions">
+              <button class="btn primary" id="btnPlayAll">▶ تشغيل التعليق كامل</button>
+              <button class="btn ghost" id="btnPause">إيقاف مؤقت</button>
+              <button class="btn ghost" id="btnStop">إيقاف</button>
+              <button class="btn ghost" id="btnPrompt">وضع الملقّن</button>
+            </div>
+            <p class="hint" id="playHint">التعليق الصوتي يعمل بصوت المتصفح على جهازك، بدون أي خدمة مدفوعة.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>الترجمة</h2></div>
+            <p class="hint">ترجمة السطور إلى الإنجليزية عبر خدمة مجانية (MyMemory). تحتاج اتصال إنترنت، وتُترك السطور كما هي لو فشلت.</p>
+            <div class="row-actions">
+              <button class="btn ghost small" id="btnTranslate">ترجم كل السطور</button>
+              <button class="btn ghost small" id="btnClearTrans">مسح الترجمة</button>
+            </div>
+            <p class="hint" id="transHint"></p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>التصدير</h2></div>
+            <div class="export-grid">
+              <button class="btn ghost" data-export="txt">السيناريو TXT</button>
+              <button class="btn ghost" data-export="srt">ترجمة SRT</button>
+              <button class="btn ghost" data-export="json">مشروع JSON</button>
+              <button class="btn ghost" data-export="html">لوحة مشاهد HTML</button>
+              <button class="btn ghost" data-export="srtbi">SRT عربي/إنجليزي</button>
+              <button class="btn ghost" data-export="copy">نسخ السيناريو</button>
+            </div>
+            <p class="hint">الملفات تنزل على جهازك مباشرة، وتفتح في أي محرر مونتاج.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="view hidden" id="view-projects">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>مشاريعي</h2>
+            <span class="hint">محفوظة في متصفحك على هذا الجهاز.</span>
+          </div>
+          <button class="btn ghost small" id="btnImport">استيراد مشروع JSON</button>
+        </div>
+        <div id="projectsList" class="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE ============ -->
+    <section class="view hidden" id="view-guide">
+      <div class="panel guide">
+        <h2>كيف تستخدم KIRA Creator</h2>
+        <ol>
+          <li><b>الفكرة:</b> اكتب فكرتك واختار النوع والنبرة والمدة والجمهور.</li>
+          <li><b>السيناريو والمشاهد:</b> اضغط «توليد» فيطلع لك سيناريو مقسّم لمشاهد، كل مشهد فيه التعليق الصوتي، النص على الشاشة، ووصف المشهد البصري. عدّل أي حاجة.</li>
+          <li><b>التعليق الصوتي:</b> شغّل التعليق بصوت المتصفح، غيّر الصوت والسرعة والنغمة، أو افتح «وضع الملقّن» للتسجيل بصوتك.</li>
+          <li><b>الترجمة:</b> ترجم السطور للإنجليزية بضغطة، أو اكتب الترجمة بنفسك.</li>
+          <li><b>التصدير:</b> نزّل السيناريو TXT، ملف الترجمة SRT، مشروع JSON، أو لوحة مشاهد HTML جاهزة للعرض.</li>
+        </ol>
+        <h3>ملاحظات صريحة</h3>
+        <ul>
+          <li>محرك كتابة السيناريو يعمل محليًا بدون أي مفتاح API، فهو يبني مسودة منظّمة من فكرتك ويكتب لك الخطاف والبناء والخاتمة. راجعها دائمًا قبل النشر.</li>
+          <li>التعليق الصوتي صوت المتصفح. جودة الصوت تعتمد على الأصوات المثبّتة على جهازك (أصوات عربية غالبًا في Chrome على أندرويد/ويندوز).</li>
+          <li>التطبيق يحفظ المشاريع في ذاكرة المتصفح (localStorage) فقط؛ صدّر JSON لو عايز نسخة احتياطية.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Teleprompter -->
+<div class="prompt-mode hidden" id="promptMode">
+  <div class="prompt-top">
+    <span id="promptCounter">1 / 1</span>
+    <div>
+      <button class="btn ghost small" id="promptPrev">السابق</button>
+      <button class="btn primary small" id="promptSpeak">قراءة</button>
+      <button class="btn ghost small" id="promptNext">التالي</button>
+      <button class="btn ghost small" id="promptClose">إغلاق</button>
+    </div>
+  </div>
+  <div class="prompt-body">
+    <p class="prompt-onScreen" id="promptOnScreen"></p>
+    <p class="prompt-text" id="promptText"></p>
+    <p class="prompt-visual" id="promptVisual"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden />
+<script src="app.js"></script>
+</body>
+</html>
